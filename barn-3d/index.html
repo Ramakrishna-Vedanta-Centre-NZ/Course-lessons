@@ -11,11 +11,12 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.panel{position:fixed;left:10px;top:10px;background:var(--card);border-radius:10px;padding:10px 12px;max-width:min(92vw,330px);box-shadow:0 2px 10px #0003;font-size:13px;line-height:1.35}
-.panel h1{font-size:15px;margin:0 0 4px;color:var(--acc)}
-.panel p{margin:0 0 8px;opacity:.85}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-button{font:inherit;font-size:12.5px;padding:6px 9px;border-radius:8px;border:1px solid #8a9a90;background:transparent;color:var(--ink);cursor:pointer;min-height:32px}
+.panel{position:fixed;left:0;right:0;top:0;background:var(--card);border-radius:0 0 10px 10px;padding:4px 10px;box-shadow:0 2px 8px #0003;font-size:12.5px;line-height:1.2;display:flex;align-items:center;gap:8px 12px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.panel h1{font-size:13.5px;margin:0;color:var(--acc);flex:none}
+.panel p{display:none}
+.row{display:flex;flex-wrap:nowrap;gap:5px;margin:0;flex:none}
+#toggles{padding-left:10px;border-left:1px solid #8a9a9066}
+button{font:inherit;font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid #8a9a90;background:transparent;color:var(--ink);cursor:pointer;min-height:28px;white-space:nowrap}
 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 @media (prefers-color-scheme:dark){button.on{color:#10201a}}
 .lab{position:fixed;transform:translate(-50%,-100%);font-size:11.5px;background:var(--card);padding:2px 6px;border-radius:6px;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px #0003}
@@ -26,12 +27,12 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 <body>
 <canvas id="c"></canvas>
 <div class="panel">
-<h1>Proposed barn: 3D model</h1>
+<h1>Proposed barn 3D</h1>
 <p>Drag to orbit, scroll or pinch to zoom. Schematic model from drawings Version 2.14; heights are estimates.</p>
 <div class="row" id="views"></div>
 <div class="row" id="toggles"></div>
 </div>
-<div class="foot">DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.14 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
+<div class="foot">Drag to orbit, scroll or pinch to zoom. DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.14 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
 <div id="labs"></div>
 <script>/**
  * @license
@@ -1322,7 +1323,7 @@ let showL=true,showD=false;
 function setV(name){const t=new THREE.Vector3(4.5,1.5,-10);let p;
  if(name==='se')p=[22,12,30];else if(name==='sw')p=[-17,13,38];else if(name==='ne')p=[24,16,-62];else if(name==='top')p=[4.5,70,-9.5];else if(name==='in'){p=[4.5,1.7,-5.0];t.set(4.5,2,-20)} else if(name==='am'){p=[19,2.4,0.5];t.set(9,1.3,8)} else if(name==='aw'){p=[13.5,1.3,-2.0];t.set(9.8,2.9,-10)} else p=[22,12,30];
  cam.position.set(...p);ctl.target.copy(t);ctl.update();}
-const views=[['se','From south-east'],['sw','From south-west'],['ne','From north-east'],['top','From above'],['in','Inside the hall'],['aw','Under the awning'],['am','Amenities and tool shed']];
+const views=[['se','South-east'],['sw','South-west'],['ne','North-east'],['top','Above'],['in','Inside'],['aw','Under awning'],['am','Amenities and shed']];
 const vb=document.getElementById('views');views.forEach(v=>{const b=document.createElement('button');b.textContent=v[1];b.onclick=()=>setV(v[0]);vb.appendChild(b)});
 const tg=document.getElementById('toggles');
 function tgl(txt,fn,on){const b=document.createElement('button');b.textContent=txt;if(on)b.className='on';b.onclick=()=>{b.classList.toggle('on');fn(b.classList.contains('on'))};tg.appendChild(b)}
