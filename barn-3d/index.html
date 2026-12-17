@@ -27,11 +27,11 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 <canvas id="c"></canvas>
 <div class="panel">
 <h1>Proposed barn: 3D model</h1>
-<p>Drag to orbit, scroll or pinch to zoom. Schematic model from drawings Version 2.10; heights are estimates.</p>
+<p>Drag to orbit, scroll or pinch to zoom. Schematic model from drawings Version 2.13; heights are estimates.</p>
 <div class="row" id="views"></div>
 <div class="row" id="toggles"></div>
 </div>
-<div class="foot">DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.10 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
+<div class="foot">DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.13 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
 <div id="labs"></div>
 <script>/**
  * @license
@@ -1186,7 +1186,7 @@ wall([9,5.0],[9,1.5],3.4,mat.timber,[{u0:0.1,u1:3.4,v0:0,v1:2.3,door:false,n:1,b
 wall([9,1.5],[9,0],3.4,mat.south,[{u0:0.1,u1:1.4,v0:0,v1:2.1,door:false,n:1}]);
 wall([9,WZ],[0,WZ],[3.4,2.8],mat.south,[]);
 wall([9,6.5],[0,6.5],[3.4,2.8],mat.south,[],0.12);   // plain wall: no door between the passage and the tool shed
-wall([1.25,1.5],[9,1.5],2.6,mat.south,[{u0:1.85,u1:2.60,v0:0,v1:2.0,door:true,n:1},{u0:3.20,u1:3.95,v0:0,v1:2.0,door:true,n:1},{u0:4.55,u1:5.30,v0:0,v1:2.0,door:true,n:1},{u0:5.80,u1:6.55,v0:0,v1:2.0,door:true,n:1}],0.1);
+wall([1.25,1.5],[9,1.5],2.6,mat.south,[{u0:0.85,u1:1.75,v0:0,v1:2.0,door:true,n:1},{u0:1.85,u1:2.60,v0:0,v1:2.0,door:true,n:1},{u0:3.20,u1:3.95,v0:0,v1:2.0,door:true,n:1},{u0:4.55,u1:5.30,v0:0,v1:2.0,door:true,n:1},{u0:5.80,u1:6.55,v0:0,v1:2.0,door:true,n:1}],0.1);
 wall([1.25,5.0],[9,5.0],2.6,mat.south,[{u0:1.85,u1:2.60,v0:0,v1:2.0,door:true,n:1},{u0:3.20,u1:3.95,v0:0,v1:2.0,door:true,n:1},{u0:4.55,u1:5.30,v0:0,v1:2.0,door:true,n:1},{u0:5.80,u1:6.55,v0:0,v1:2.0,door:true,n:1}],0.1);
 // amenities floor colours and cubicles
 const fl=(x0,x1,z0,z1,m)=>box(x1-x0,0.02,z1-z0,m,(x0+x1)/2,0.01,(z0+z1)/2);
