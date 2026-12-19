@@ -28,11 +28,11 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 <canvas id="c"></canvas>
 <div class="panel">
 <h1>Proposed barn 3D</h1>
-<p>Drag to orbit, scroll or pinch to zoom. Schematic model from drawings Version 2.16; heights are estimates.</p>
+<p>Drag to orbit, scroll or pinch to zoom. Schematic model from drawings Version 2.18; heights are estimates.</p>
 <div class="row" id="views"></div>
 <div class="row" id="toggles"></div>
 </div>
-<div class="foot">Drag to orbit, scroll or pinch to zoom. DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.16 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
+<div class="foot">Drag to orbit, scroll or pinch to zoom. DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.18 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
 <div id="labs"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.js"></script>
@@ -135,7 +135,7 @@ wall([9,-3.75],[0,-3.75],[4.2,3.6],mat.main,[],0.1);
 wall([9,-N0-0.09],[0,-N0-0.09],[3.4,3.18],mat.main,[],0.02);
 // southern wing: lean-to, 3,400 east and 2,800 west. Passages z 0..1.5 and 5..6.5, amenities 1.5..5, tool shed 6.5..14.5
 const WZ=14.5;
-wall([0,0],[0,WZ],2.8,mat.south,[{u0:0.1,u1:1.4,v0:0,v1:2.1,door:false,n:1},{u0:3.95,u1:4.95,v0:0,v1:2.0,door:true,n:2},{u0:5.1,u1:6.4,v0:0,v1:2.1,door:false,n:1}]);
+wall([0,0],[0,WZ],2.8,mat.south,[{u0:0.1,u1:1.4,v0:0,v1:2.1,door:false,n:1},{u0:1.75,u1:4.75,v0:0,v1:1.2,door:true,n:4},{u0:5.1,u1:6.4,v0:0,v1:2.1,door:false,n:1}]);
 // east side of the southern wing: tool shed (corrugated, two roller doors, the southern one shown open), second passage, amenities (brown treated timber, hand basins recessed behind an opening), first passage
 wall([9,WZ],[9,6.5],3.4,mat.south,[{u0:0.5,u1:3.5,v0:0,v1:2.4,roller:true,open:true},{u0:4.5,u1:7.5,v0:0,v1:2.4,roller:true}]);
 wall([9,6.5],[9,5.0],3.4,mat.south,[{u0:0.1,u1:1.4,v0:0,v1:2.1,door:false,n:1}]);
@@ -149,7 +149,7 @@ wall([1.25,5.0],[9,5.0],2.6,mat.south,[{u0:1.85,u1:2.60,v0:0,v1:2.0,door:true,n:
 const fl=(x0,x1,z0,z1,m)=>box(x1-x0,0.02,z1-z0,m,(x0+x1)/2,0.01,(z0+z1)/2);
 fl(0,9,0,1.5,mat.pass);fl(0,9,5,6.5,mat.pass);
 fl(1.25,3.05,1.5,5,mat.store);fl(3.05,8.25,1.5,3.25,mat.man);fl(3.05,8.25,3.25,5,mat.wom);fl(8.25,9,1.5,5,mat.bas);
-box(1.15,2.5,1.05,mat.cab,0.675,1.25,4.43);   // pump and filtration cabinet (doors in the west wall)
+box(1.25,1.2,3.0,mat.cab,0.625,0.6,3.25);   // pump and filtration cabinet, 3,000 x 1,250 x 1,200 high, four doors in the west wall
 // LPG hot water heater and two 45 kg cylinders on an open pad on the tool shed west wall
 box(0.65,0.1,3.0,mat.path,-0.375,0.05,9.3);
 {const cm=new THREE.MeshStandardMaterial({color:0xF2F2F2,roughness:.5,metalness:.2});[10.15,10.55].forEach(z=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,1.28,20),cm);c.position.set(-0.32,0.1+0.64,z);add(c)});}
@@ -277,7 +277,7 @@ tank(4.0,mat.tank);tank(7.0,mat.tank);tank(0.4,mat.tankN);
 // labels
 const L=[[[4.5,5.0,-11],'Main hall: day and wellness workshops',0],[[4.5,3.9,-31],'Northern meeting room',0],[[4.5,3.6,10.5],'Tool shed 8 m x 9 m',0],[[4.5,3.6,3.2],'Amenities',0],[[11.2,3.1,-12],'Awning 2,230 wide',0],[[10.1,2.6,-19],'Awning framing, fascia board and gutter (sizes estimated*)',1],[[4.5,3.7,-17],'Inside: rough pine boards 200 wide, walls and ceilings',1],[[-0.9,3.6,-12],'Gutter on the west eave; two downpipes into the existing tanks',1],
 [[4.5,3.9,-25.3],'Small room',1],[[-2.0,4.7,-5.5],'Existing 30,000 L tanks',1],[[-2.0,4.7,-0.4],'New tank (position to be set)',1],[[2.8,1.6,20],'New fence, then existing fence',1],[[16,0.6,-10],'Gravel courtyard (extent indicative)',1],[[9.75,0.4,-30],'Concrete footpath',1],
-[[-0.6,2.3,4.45],'Pump and filtration cabinet',1],[[-1.0,1.9,9.3],'LPG heater and cylinders on a pad',1],[[4.5,3.7,3.25],'Clear roof sheet (daylight)',1],[[-4.8,0.4,4.1],'Wastewater area (sloping ground)*',1],[[-0.5,3.0,-17],'West sliding doors 2,900 x 2,350',1]];
+[[-0.6,1.6,3.25],'Pump and filtration cabinet',1],[[-1.0,1.9,9.3],'LPG heater and cylinders on a pad',1],[[4.5,3.7,3.25],'Clear roof sheet (daylight)',1],[[-4.8,0.4,4.1],'Wastewater area (sloping ground)*',1],[[-0.5,3.0,-17],'West sliding doors 2,900 x 2,350',1]];
 const labs=document.getElementById('labs');
 const LB=L.map(l=>{const d=document.createElement('div');d.className='lab';d.textContent=l[1];labs.appendChild(d);return {p:new THREE.Vector3(...l[0]),d,det:l[2]}});
 let showL=true,showD=false;
