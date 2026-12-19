@@ -28,11 +28,11 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 <canvas id="c"></canvas>
 <div class="panel">
 <h1>Proposed barn 3D</h1>
-<p>Drag to orbit, scroll or pinch to zoom. Schematic model from drawings Version 2.18; heights are estimates.</p>
+<p>Drag to orbit, scroll or pinch to zoom. Schematic model from drawings Version 2.19; heights are estimates.</p>
 <div class="row" id="views"></div>
 <div class="row" id="toggles"></div>
 </div>
-<div class="foot">Drag to orbit, scroll or pinch to zoom. DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.18 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
+<div class="foot">Drag to orbit, scroll or pinch to zoom. DRAFT for review. Not for Council submission. Roof heights follow drawings Version 2.19 (all lean-to roofs). Tank and wastewater positions are indicative.</div>
 <div id="labs"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.js"></script>
@@ -51,7 +51,7 @@ sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0008;sun.shadow.normalBias=
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o||{}));
 const mat={main:M(0xBFD8EC),north:M(0xF7E7A8),south:M(0xDCD2EC),roof:M(0x5B6570,{side:THREE.DoubleSide}),roofN:M(0x7A838C,{side:THREE.DoubleSide}),
  door:M(0xE36C0A),glass:M(0x7FC8E0,{transparent:true,opacity:.4,roughness:.1}),win:M(0x1AA3C7),slab:M(0xB9B9B3),awn:M(0xB89C70,{side:THREE.DoubleSide}),roller:M(0xA5A9AB),rollerL:M(0x6E7274),path:M(0xB4B4AE),gravel:M(0x9A9078),fence:M(0x7F7F7F),post:M(0x8B6B43),postP:M(0x8B6B43,{transparent:true,opacity:.35}),
- timber:M(0x6b4a2f),tank:M(0xBBD6EE),tankN:M(0xBBD6EE,{transparent:true,opacity:.35}),cab:M(0x9DC3E6),pass:M(0xF3CDB0),man:M(0xC5E0B4),wom:M(0xE4C8F0),store:M(0xBDBDBD),heat:M(0xFFD966),wast:M(0xD9C8A8,{transparent:true,opacity:.7}),ground:M(0x9DB58F),bas:M(0xA9C7E6)};
+ timber:M(0x6b4a2f),tank:M(0xC9BFA9),tankN:M(0xC9BFA9,{transparent:true,opacity:.35}),cab:M(0x9DC3E6),pass:M(0xF3CDB0),man:M(0xC5E0B4),wom:M(0xE4C8F0),store:M(0xBDBDBD),heat:M(0xFFD966),wast:M(0xD9C8A8,{transparent:true,opacity:.7}),ground:M(0x9DB58F),bas:M(0xA9C7E6)};
 const G={roof:[],awn:[],tanks:[]};
 // rough pine boards, 200 mm wide: one tile = 1 m x 1 m = five boards
 function pineTex(vert,cols0){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -259,14 +259,14 @@ gravelBox(1.5,9,9.75,11.0);          // east side in front of the roller doors (
 {const gm=new THREE.MeshStandardMaterial({color:0xB7C6D6,roughness:.5,metalness:.3}),pm=new THREE.MeshStandardMaterial({color:0x6E7B88,roughness:.6,metalness:.2});
  const ew=3.6-0.3*sH;                                   // roof underside height at the west edge
  box(0.12,0.11,23.67,gm,-0.36,ew-0.02,-11.9,G.roof);     // gutter
- [4.0,7.0].forEach(y=>{const z=-y,top=ew-0.07,tt=hgt(-2.0,z)+3.2;
+ [4.0,7.0].forEach(y=>{const z=-y,top=ew-0.07,tt=hgt(-2.0,z)+3.5;
   box(0.07,top-tt,0.07,pm,-0.36,(top+tt)/2,z,G.tanks);      // downpipe
-  box(0.16,0.07,0.07,pm,-0.42,tt,z,G.tanks)})}               // short pipe into the side of the tank (inlet design to be confirmed)
+  box(0.75,0.07,0.07,pm,-0.72,tt+0.03,z,G.tanks)})}          // short pipe across to the inlet in the top of the tank
 // proposed awning posts (estimated, open)
 [-6.5,-3.45,27.2,31.1,34.9].forEach(y=>{const b=box(0.1,2.76,0.1,mat.postP,10.37,1.38,-y,G.awn);});
 // tanks (positions indicative)
-// tanks: 3,000 diameter, centres 2,000 from the west wall; the two existing tanks touch (Y 4.0 and 7.0), the new tank is spaced slightly (Y 0.4). Height about 4,200* (30,000 L), so the downpipes enter the side of each tank
-function tank(y,mm){const gy=hgt(-2.0,-y),c=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,4.2+0.4,40),mm);c.position.set(-2.0,gy+(4.2-0.4)/2,-y);return add(c,G.tanks)}
+// tanks: 3,000 diameter, centres 2,000 from the west wall; the two existing tanks touch (Y 4.0 and 7.0), the new tank is spaced slightly (Y 0.4). Height about 3,500* (just below the west eave), so the downpipes enter the top of each tank
+function tank(y,mm){const gy=hgt(-2.0,-y),c=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,3.5+0.4,40),mm);c.position.set(-2.0,gy+(3.5-0.4)/2,-y);return add(c,G.tanks)}
 tank(4.0,mat.tank);tank(7.0,mat.tank);tank(0.4,mat.tankN);
 {const wg=new THREE.PlaneGeometry(3.2,3.5,8,8);wg.rotateX(-Math.PI/2);wg.translate(-4.8,0,4.1);const p=wg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,hgt(p.getX(i),p.getZ(i))+0.04);wg.computeVertexNormals();const wm=new THREE.Mesh(wg,mat.wast);wm.receiveShadow=true;S.add(wm);G.tanks.push(wm)}
 // fence: new length from the new south-west corner to the next existing post and on along the existing line (scaled from the survey)
@@ -276,7 +276,7 @@ tank(4.0,mat.tank);tank(7.0,mat.tank);tank(0.4,mat.tankN);
  for(let i=0;i<ps.length-1;i++)[0.5,1.0].forEach(hh=>{const a=new THREE.Vector3(ps[i][0],hgt(ps[i][0],ps[i][1])+hh,ps[i][1]),b=new THREE.Vector3(ps[i+1][0],hgt(ps[i+1][0],ps[i+1][1])+hh,ps[i+1][1]),L=a.distanceTo(b),r=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.04,L),mat.fence);r.position.copy(a).add(b).multiplyScalar(0.5);r.lookAt(b);add(r,G.tanks)})}
 // labels
 const L=[[[4.5,5.0,-11],'Main hall: day and wellness workshops',0],[[4.5,3.9,-31],'Northern meeting room',0],[[4.5,3.6,10.5],'Tool shed 8 m x 9 m',0],[[4.5,3.6,3.2],'Amenities',0],[[11.2,3.1,-12],'Awning 2,230 wide',0],[[10.1,2.6,-19],'Awning framing, fascia board and gutter (sizes estimated*)',1],[[4.5,3.7,-17],'Inside: rough pine boards 200 wide, walls and ceilings',1],[[-0.9,3.6,-12],'Gutter on the west eave; two downpipes into the existing tanks',1],
-[[4.5,3.9,-25.3],'Small room',1],[[-2.0,4.7,-5.5],'Existing 30,000 L tanks',1],[[-2.0,4.7,-0.4],'New tank (position to be set)',1],[[2.8,1.6,20],'New fence, then existing fence',1],[[16,0.6,-10],'Gravel courtyard (extent indicative)',1],[[9.75,0.4,-30],'Concrete footpath',1],
+[[4.5,3.9,-25.3],'Small room',1],[[-2.0,4.7,-5.5],'Existing 25,000 L tanks',1],[[-2.0,4.7,-0.4],'New tank (position to be set)',1],[[2.8,1.6,20],'New fence, then existing fence',1],[[16,0.6,-10],'Gravel courtyard (extent indicative)',1],[[9.75,0.4,-30],'Concrete footpath',1],
 [[-0.6,1.6,3.25],'Pump and filtration cabinet',1],[[-1.0,1.9,9.3],'LPG heater and cylinders on a pad',1],[[4.5,3.7,3.25],'Clear roof sheet (daylight)',1],[[-4.8,0.4,4.1],'Wastewater area (sloping ground)*',1],[[-0.5,3.0,-17],'West sliding doors 2,900 x 2,350',1]];
 const labs=document.getElementById('labs');
 const LB=L.map(l=>{const d=document.createElement('div');d.className='lab';d.textContent=l[1];labs.appendChild(d);return {p:new THREE.Vector3(...l[0]),d,det:l[2]}});
